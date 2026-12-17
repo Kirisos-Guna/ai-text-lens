@@ -1,0 +1,64 @@
+.atl-ai,
+.atl-mixed,
+.atl-human {
+  position: relative;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+.atl-ai {
+  background-color: rgba(234, 67, 53, 0.16) !important;
+  box-shadow: inset 3px 0 0 #d93025;
+}
+.atl-mixed {
+  background-color: rgba(251, 188, 4, 0.18) !important;
+  box-shadow: inset 3px 0 0 #f29900;
+}
+.atl-human {
+  background-color: rgba(52, 168, 83, 0.1) !important;
+  box-shadow: inset 3px 0 0 #188038;
+}
+.atl-ai::after,
+.atl-mixed::after,
+.atl-human::after {
+  content: "AI " attr(data-atl-score) "%";
+  position: absolute;
+  top: -15px;
+  right: 4px;
+  font: 600 10px/1.6 system-ui, sans-serif;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: #fff;
+  background: #d93025;
+  pointer-events: none;
+  z-index: 2;
+}
+.atl-mixed::after { background: #f29900; }
+.atl-human::after { background: #188038; }
+.atl-pending { outline: 1px dashed rgba(26, 115, 232, 0.5); }
+.atl-flash { animation: atl-flash 0.5s ease-in-out 3; }
+@keyframes atl-flash { 50% { outline: 3px solid #1a73e8; } }
+
+.atl-tip,
+.atl-toast {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 300px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #202124;
+  color: #f1f3f4;
+  font: 12px/1.5 system-ui, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  text-align: left;
+}
+.atl-tip strong { display: block; font-size: 13px; margin-bottom: 4px; }
+.atl-tip .atl-tip-rows { white-space: pre-line; }
+.atl-tip em { display: block; margin-top: 6px; color: #9aa0a6; }
+.atl-toast {
+  right: 16px;
+  bottom: 16px;
+  max-width: 460px;
+  white-space: pre-wrap;
+  font-family: ui-monospace, Consolas, monospace;
+}

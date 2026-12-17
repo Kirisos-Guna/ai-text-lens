@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon48.png" alt="" width="24" height="24" />
+      <h1>AI Text Lens</h1>
+      <span id="status" class="dot" title="Server status"></span>
+    </header>
+
+    <section class="actions">
+      <button id="scan" class="primary">Scan this page</button>
+      <button id="clear">Clear</button>
+    </section>
+
+    <section id="stats" class="stats">
+      <div><b id="aiShare">–</b><span>of text likely AI</span></div>
+      <div><b id="flagged">–</b><span>AI paragraphs</span></div>
+      <div><b id="total">–</b><span>scanned</span></div>
+    </section>
+    <p id="msg" class="msg"></p>
+    <ol id="top" class="top"></ol>
+
+    <details>
+      <summary>Settings</summary>
+      <label class="row"><input type="checkbox" id="autoScan" /> Scan every page automatically</label>
+      <label class="row"><input type="checkbox" id="showHuman" /> Also highlight human-written text</label>
+      <label class="col">AI threshold: <output id="thresholdOut"></output>
+        <input type="range" id="threshold" min="0.5" max="0.95" step="0.05" />
+      </label>
+      <label class="col">Detector server URL
+        <input type="url" id="serverUrl" />
+      </label>
+      <label class="col">Never auto-scan these sites (one per line)
+        <textarea id="excludedSites" rows="3" placeholder="mail.google.com"></textarea>
+      </label>
+    </details>
+    <footer>Scores are probabilities, not proof. Right-click selected text to check it.</footer>
+    <script src="popup.js"></script>
+  </body>
+</html>
